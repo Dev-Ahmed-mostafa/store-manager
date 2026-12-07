@@ -1,0 +1,23 @@
+{
+  "products": [
+    {
+      "prodId": 1,
+      "prodName": "asd",
+      "prodDesc": "asd",
+      "productOrgPrice": 123,
+      "productCurrPrice": 1.23,
+      "prodDiscount": 99,
+      "prodStock": 119
+    },
+    {
+      "prodId": 2,
+      "prodName": "123",
+      "prodDesc": "123",
+      "productOrgPrice": 123,
+      "productCurrPrice": 121.77,
+      "prodDiscount": 1,
+      "prodStock": 123
+    }
+  ],
+  "cart": []
+}

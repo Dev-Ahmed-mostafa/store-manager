@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | إدارة المنتجات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --input-bg: #fafafa;
+            --danger: #ef4444;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+            --success: #10b981;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --badge-count-bg: #e0e7ff;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+        }
+
+        [data-theme="dark"] {
+            --primary: #818cf8;
+            --primary-hover: #6366f1;
+            --bg-main: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --input-bg: #0f172a;
+            --danger: #f87171;
+            --danger-bg: rgba(239, 68, 68, 0.15);
+            --danger-border: rgba(239, 68, 68, 0.3);
+            --success: #34d399;
+            --success-bg: rgba(16, 185, 129, 0.15);
+            --success-border: rgba(16, 185, 129, 0.3);
+            --badge-count-bg: rgba(99, 102, 241, 0.2);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        input,
+        button,
+        textarea {
+            font-family: inherit;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            padding: 24px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 32px;
+            background: var(--card-bg);
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .dashboard-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dashboard-header h1 i {
+            color: var(--primary);
+        }
+
+        .dashboard-header-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-right: auto;
+        }
+
+        .theme-toggle-btn {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .form-card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            min-height: fit-content;
+        }
+
+        .form-card h2 {
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--bg-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group {
+            margin-block: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        label .required {
+            color: var(--danger);
+        }
+
+        label .optional {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            background-color: var(--input-bg);
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        textarea {
+            resize: none;
+            min-height: 90px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #fff;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .products-count {
+            font-size: 0.9rem;
+            background: var(--badge-count-bg);
+            color: var(--primary);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .card-badges {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .badge-discount {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+
+        .badge-stock {
+            background-color: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .price-container {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .current-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .original-price {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-card {
+            flex: 1;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+        }
+
+        .btn-add {
+            background-color: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-add:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-delete {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+
+        .btn-delete:hover {
+            background-color: var(--danger);
+            color: #fff;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger);
+            color: #fff;
+        }
+
+        .open-shopping-cart {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .body-btn {
+            position: fixed;
+            top: 47%;
+            left: 24px;
+            z-index: 1000;
+            background: var(--card-bg);
+        }
+
+        .purchasing-side {
+            width: 320px;
+            max-width: 90vw;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: -340px;
+            transition: left 0.3s ease;
+            background: var(--bg-main);
+            color: var(--text-main);
+            padding: 16px;
+            z-index: 1000;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border-right: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .purchasing-side.opened {
+            left: 0;
+        }
+
+        .purchasing-side h2 {
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        .purchase-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .purchase-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .purchase-card .buy-now {
+            background-color: var(--success);
+            color: #fff;
+            border: 1px solid var(--success-border);
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 5px;
+        }
+
+        .purchase-card .cancel {
+            background-color: var(--danger);
+            color: #fff;
+            border: 1px solid var(--danger-border);
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 5px;
+        }
+
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .backdrop.opened {
+            display: block;
+        }
+
+        @media (max-width: 992px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .succesMessage {
+            position: fixed;
+            top: 90%;
+            left: 80%;
+            background-color: var(--success-bg);
+            color: var(--success);
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--success-border);
+            box-shadow: var(--shadow-md);
+            z-index: 999;
+            opacity: 0;
+            transition: all .4s ease;
+        }
+
+        .succesMessage.show {
+            opacity: 1;
+            transform: translateX(-10px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1><i class="fa-solid fa-boxes-stacked"></i> لوحة إدارة المنتجات</h1>
+
+            <div class="dashboard-header-btn">
+                <button class="theme-toggle-btn" id="themeToggleBtn" type="button">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    <span id="themeText">الوضع الداكن</span>
+                </button>
+                <button class="open-shopping-cart" id="openCartHeaderBtn" type="button" aria-label="فتح السلة">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-layout">
+            <section class="form-card">
+                <h2><i class="fa-solid fa-square-plus"></i> إضافة منتج جديد</h2>
+                <form id="productForm">
+                    <div class="form-group">
+                        <label for="prodName">اسم المنتج <span class="required">*</span></label>
+                        <input type="text" id="prodName" placeholder="مثال: حذاء رياضي Nike Air" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="beforeProdPrice">السعر قبل ($) <span class="required">*</span></label>
+                            <input type="number" id="beforeProdPrice" placeholder="120" step="0.01" min="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodDiscount">الخصم (%) <span class="optional">(اختياري)</span></label>
+                            <input type="number" id="prodDiscount" placeholder="15" min="0" max="100" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="afterProdPrice">السعر بعد ($) <span class="optional">(يُحسب تلقائيًا عند وجود
+                                خصم)</span></label>
+                        <input type="number" id="afterProdPrice" placeholder="102" step="0.01" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodStock">الكمية المتاحة (Stock) <span class="required">*</span></label>
+                        <input type="number" id="prodStock" placeholder="25" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodDesc">وصف المنتج <span class="required">*</span></label>
+                        <textarea id="prodDesc" placeholder="اكتب تفاصيل ومواصفات المنتج هنا..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fa-solid fa-plus"></i> إضافة المنتج
+                    </button>
+
+                    <hr style="margin: 20px 0; border: 1px dashed var(--border-color);">
+
+                    <button class="btn btn-danger btn-primary" id="deleteAllBtn" type="button">
+                        <i class="fa-solid fa-trash-can"></i> حذف جميع المنتجات
+                    </button>
+                </form>
+            </section>
+
+            <section class="products-section">
+                <div class="products-header">
+                    <h2>قائمة المنتجات الحالية</h2>
+                    <span class="products-count" id="countBadge">0 :منتجات</span>
+                </div>
+                <p id="noProd">لا يوجد منتجات حتى الآن</p>
+                <br>
+                <div class="products-grid" id="productsGrid"></div>
+            </section>
+
+            <button class="open-shopping-cart body-btn" id="openCartSideBtn" type="button" aria-label="قائمة المشتريات">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <aside class="purchasing-side" id="purchaseSide">
+                <h2>قائمة المشتريات</h2>
+                <div id="cartItemsContainer"></div>
+            </aside>
+
+            <div class="backdrop" id="backdrop"></div>
+            <div class="succesMessage" id="successMessage">
+                <p></p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Note: the camelCase is used for variables and functions.
+        const apiEndpoints = {
+            products: "/api/products",
+            cart: "/api/cart"
+        };
+
+        let productsList = [];
+        let cartList = [];
+
+        const prodNameInput = document.getElementById("prodName");
+        const beforeProdPriceInput = document.getElementById("beforeProdPrice");
+        const prodDiscountInput = document.getElementById("prodDiscount");
+        const afterProdPriceInput = document.getElementById("afterProdPrice");
+        const prodStockInput = document.getElementById("prodStock");
+        const prodDescInput = document.getElementById("prodDesc");
+
+        const productForm = document.getElementById("productForm");
+        const deleteAllBtn = document.getElementById("deleteAllBtn");
+        const productsGrid = document.getElementById("productsGrid");
+        const countBadge = document.getElementById("countBadge");
+        const noProdText = document.getElementById("noProd");
+
+        const purchaseSide = document.getElementById("purchaseSide");
+        const cartItemsContainer = document.getElementById("cartItemsContainer");
+        const backdrop = document.getElementById("backdrop");
+
+        const themeToggleBtn = document.getElementById("themeToggleBtn");
+        const themeIcon = document.getElementById("themeIcon");
+        const themeText = document.getElementById("themeText");
+        const successMessage = document.getElementById("successMessage");
+
+        function showSuccessMessage(message) {
+            successMessage.querySelector("p").textContent = message || "تمت العملية بنجاح";
+            successMessage.classList.add("show");
+            setTimeout(() => {
+                successMessage.classList.remove("show");
+            }, 3000);
+        }
+
+        function setTheme(themeMode) {
+            if (themeMode === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+                themeIcon.className = "fa-solid fa-sun";
+                themeText.textContent = "الوضع الفاتح";
+                localStorage.setItem("theme", "dark");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+                themeIcon.className = "fa-solid fa-moon";
+                themeText.textContent = "الوضع الداكن";
+                localStorage.setItem("theme", "light");
+            }
+        }
+
+        themeToggleBtn.addEventListener("click", () => {
+            const currentTheme = document.documentElement.getAttribute("data-theme");
+            setTheme(currentTheme === "dark" ? "light" : "dark");
+        });
+
+        setTheme(localStorage.getItem("theme") || "light");
+
+        function toggleCartDrawer(forceOpenState = null) {
+            const shouldOpen = typeof forceOpenState === "boolean"
+                ? forceOpenState
+                : !purchaseSide.classList.contains("opened");
+
+            purchaseSide.classList.toggle("opened", shouldOpen);
+            backdrop.classList.toggle("opened", shouldOpen);
+        }
+
+        document.getElementById("openCartHeaderBtn").addEventListener("click", () => toggleCartDrawer());
+        document.getElementById("openCartSideBtn").addEventListener("click", () => toggleCartDrawer());
+        backdrop.addEventListener("click", () => toggleCartDrawer(false));
+
+        function escapeHtml(rawValue) {
+            return String(rawValue ?? "").replace(/[&<>"']/g, charItem => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[charItem]);
+        }
+
+        function formatPrice(rawPrice) {
+            if (rawPrice === "" || rawPrice === null || rawPrice === undefined) return "";
+            const numericPrice = Number(rawPrice);
+            return Number.isFinite(numericPrice) ? `$${numericPrice.toFixed(2)}` : escapeHtml(rawPrice);
+        }
+
+        async function sendApiRequest(requestUrl, requestOptions = {}) {
+            const httpResponse = await fetch(requestUrl, {
+                headers: { "Content-Type": "application/json" },
+                ...requestOptions
+            });
+            const responseBody = await httpResponse.json().catch(() => ({}));
+            if (!httpResponse.ok) {
+                throw new Error(responseBody.error || "حدث خطأ في الاتصال بالسيرفر");
+            }
+            return responseBody;
+        }
+
+        function updateProductsCount() {
+            const totalProducts = productsList.length;
+            countBadge.textContent = `${totalProducts} :منتجات`;
+            noProdText.style.display = totalProducts === 0 ? "block" : "none";
+        }
+
+        function renderProducts() {
+            updateProductsCount();
+
+            if (productsList.length === 0) {
+                productsGrid.innerHTML = "";
+                return;
+            }
+
+            productsGrid.innerHTML = productsList.map(prodItem => {
+                const discountValue = Number(prodItem.prodDiscount || 0);
+                return `
+                    <article class="product-card" data-prod-id="${escapeHtml(prodItem.prodId)}">
+                        <div class="card-badges">
+                            <span class="badge badge-stock"><i class="fa-solid fa-box"></i> المخزون: ${escapeHtml(prodItem.prodStock)}</span>
+                            ${discountValue > 0 ? `<span class="badge badge-discount">خصم ${escapeHtml(discountValue)}%</span>` : ""}
+                        </div>
+                        <h3 class="product-title">${escapeHtml(prodItem.prodName)}</h3>
+                        <p class="product-description">${escapeHtml(prodItem.prodDesc)}</p>
+                        <div class="price-container">
+                            <span class="current-price">${formatPrice(prodItem.productCurrPrice)}</span>
+                            ${prodItem.productOrgPrice !== "" && prodItem.productOrgPrice != null ? `<span class="original-price">${formatPrice(prodItem.productOrgPrice)}</span>` : ""}
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-card btn-add" type="button" data-action="addToCart" data-prod-id="${escapeHtml(prodItem.prodId)}">
+                                <i class="fa-solid fa-cart-plus"></i> إضافة
+                            </button>
+                            <button class="btn btn-card btn-delete" type="button" data-action="deleteProduct" data-prod-id="${escapeHtml(prodItem.prodId)}">
+                                <i class="fa-solid fa-trash-can"></i> حذف
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderCart() {
+            if (cartList.length === 0) {
+                cartItemsContainer.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">السلة فارغة حاليًا</p>`;
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cartList.map(cartItem => `
+                <div class="purchase-card" data-prod-cart-id="${escapeHtml(cartItem.prodCartId)}">
+                    <h3>${escapeHtml(cartItem.prodName)}</h3>
+                    <p class="product-description">${escapeHtml(cartItem.prodDesc)}</p>
+                    <div class="price-container">
+                        <span class="current-price">${formatPrice(cartItem.productCurrPrice)}</span>
+                        ${cartItem.productOrgPrice !== "" && cartItem.productOrgPrice != null
+                    ? `<span class="original-price">${formatPrice(cartItem.productOrgPrice)}</span>`
+                    : ""}
+                    </div>
+                    <button class="buy-now" type="button" data-action="checkoutCartItem" data-prod-cart-id="${escapeHtml(cartItem.prodCartId)}">
+                        اشتري الآن
+                    </button>
+                    <button class="cancel" type="button" data-action="removeCartItem" data-prod-cart-id="${escapeHtml(cartItem.prodCartId)}">
+                        إلغاء
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        async function loadInitialData() {
+            try {
+                const [productsPayload, cartPayload] = await Promise.all([
+                    sendApiRequest(apiEndpoints.products),
+                    sendApiRequest(apiEndpoints.cart)
+                ]);
+                productsList = productsPayload.products || [];
+                cartList = cartPayload.cart || [];
+                renderProducts();
+                renderCart();
+            } catch (requestError) {
+                alert(requestError.message);
+            }
+        }
+
+        productForm.addEventListener("submit", async submitEvent => {
+            submitEvent.preventDefault();
+
+            const productPayload = {
+                prodName: prodNameInput.value.trim(),
+                productOrgPrice: Number(beforeProdPriceInput.value),
+                prodDiscount: prodDiscountInput.value.trim(),
+                productCurrPrice: afterProdPriceInput.value === "" ? undefined : Number(afterProdPriceInput.value),
+                prodStock: Number(prodStockInput.value),
+                prodDesc: prodDescInput.value.trim()
+            };
+
+            try {
+                const createdResponse = await sendApiRequest(apiEndpoints.products, {
+                    method: "POST",
+                    body: JSON.stringify(productPayload)
+                });
+                productsList = createdResponse.products || [];
+                productForm.reset();
+                showSuccessMessage("تمت إضافة المنتج بنجاح");
+                renderProducts();
+            } catch (requestError) {
+                alert(requestError.message);
+            }
+        });
+
+        deleteAllBtn.addEventListener("click", async () => {
+            if (productsList.length === 0) return;
+            const deletedProductsCount = productsList.length;
+            try {
+                const clearedResponse = await sendApiRequest(apiEndpoints.products, {
+                    method: "DELETE"
+                });
+                productsList = clearedResponse.products || [];
+                cartList = clearedResponse.cart || [];
+                renderProducts();
+                renderCart();
+                showSuccessMessage(`تم مسح ${deletedProductsCount} منتج${deletedProductsCount > 1 ? "ات" : ""} من القائمة`);
+            } catch (requestError) {
+                alert(requestError.message);
+            }
+        });
+
+        productsGrid.addEventListener("click", async clickEvent => {
+            const actionBtn = clickEvent.target.closest("button[data-action]");
+            if (!actionBtn) return;
+
+            const actionName = actionBtn.dataset.action;
+            const prodId = Number(actionBtn.dataset.prodId);
+
+            try {
+                if (actionName === "addToCart") {
+                    const cartResponse = await sendApiRequest(apiEndpoints.cart, {
+                        method: "POST",
+                        body: JSON.stringify({ prodId })
+                    });
+                    cartList = cartResponse.cart || [];
+                    renderCart();
+                    showSuccessMessage("تمت إضافة المنتج إلى السلة بنجاح");
+                } else if (actionName === "deleteProduct") {
+                    const deletedProduct = productsList.find(product => Number(product.prodId) === prodId);
+                    const deleteResponse = await sendApiRequest(`${apiEndpoints.products}/${prodId}`, {
+                        method: "DELETE"
+                    });
+                    productsList = deleteResponse.products || [];
+                    cartList = deleteResponse.cart || [];
+                    renderProducts();
+                    renderCart();
+                    showSuccessMessage(`تم حذف المنتج "${deletedProduct?.prodName || "المنتج"}" بنجاح`);
+                }
+            } catch (requestError) {
+                alert(requestError.message);
+            }
+        });
+
+        cartItemsContainer.addEventListener("click", async clickEvent => {
+            const actionBtn = clickEvent.target.closest("button[data-action]");
+            if (!actionBtn) return;
+
+            const actionName = actionBtn.dataset.action;
+            const prodCartId = Number(actionBtn.dataset.prodCartId);
+
+            try {
+                if (actionName === "removeCartItem") {
+                    const removedItem = cartList.find(item => Number(item.prodCartId) === prodCartId);
+                    const removeResponse = await sendApiRequest(`${apiEndpoints.cart}/${prodCartId}`, {
+                        method: "DELETE"
+                    });
+                    cartList = removeResponse.cart || [];
+                    renderCart();
+                    showSuccessMessage(`تمت إزالة "${removedItem?.prodName || "المنتج"}" من السلة`);
+                } else if (actionName === "checkoutCartItem") {
+                    const checkoutResponse = await sendApiRequest(`${apiEndpoints.cart}/${prodCartId}/checkout`, {
+                        method: "POST"
+                    });
+                    productsList = checkoutResponse.products || [];
+                    cartList = checkoutResponse.cart || [];
+                    renderProducts();
+                    renderCart();
+                    showSuccessMessage(checkoutResponse.message || "تمت عملية الشراء بنجاح");
+                }
+            } catch (requestError) {
+                alert(requestError.message);
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", loadInitialData);
+    </script>
+</body>
+
+</html>
